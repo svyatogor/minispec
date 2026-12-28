@@ -7,7 +7,7 @@ description: Break a Spec Kit Mini spec.md and plan.md into reviewable outcome-b
 
 Use an explicit feature name or path for this run only. Otherwise read `feature_directory` from `specs/feature.json` at the project root. Resolve the directory relative to that root and verify it contains `spec.md` inside the project. If the selection is missing, invalid or ambiguous, ask which spec to use before writing. Keep the same directory throughout this run. Leave `feature.json` and Git branches unchanged.
 
-Read `spec.md`, `plan.md`, relevant research and existing tasks. Check the code and project conventions behind the plan. Use the spec's language. If the spec or plan is missing, report what is needed. Expose unresolved decisions in the draft and resolve them before saving a breakdown that depends on them.
+Read `spec.md`, `plan.md`, relevant research and existing tasks. Check the code and project conventions behind the plan. Use the spec's language. If the spec or plan is missing, report what is needed. Follow the agreed plan. Research recommendations alone do not authorize a design choice. Bring unresolved architectural choices back to the user before drafting dependent tasks.
 
 ## Choose boundaries
 
@@ -15,7 +15,7 @@ Read `spec.md`, `plan.md`, relevant research and existing tasks. Check the code 
 - Allow a separate scaffold when it genuinely unlocks work and has its own check, such as a clean checkout building and running a minimal command. Fold incidental setup into the first outcome. Avoid a mandatory setup phase.
 - Separate a preparatory refactor only when it materially simplifies later work. Verify preserved behavior first. For broad incompatible changes, introduce a compatible form, migrate consumers in verifiable batches, then retire the old form.
 - Size each task for one fresh agent session including discovery, implementation and verification. Split at observable boundaries. Merge steps that only make sense together. One task is enough for a small change.
-- Specify the result and how to check it. Leave file selection and implementation steps to the implementer. Include an exact interface or example only when it is part of the agreed contract.
+- Derive outcomes from expected behavior and constraints. Use examples to make acceptance checks concrete. Keep checks with their outcome. Avoid requirement IDs and priority labels. Leave file selection and implementation steps to the implementer.
 - List only direct blockers. If a task could start without another task being finished, omit that dependency. Check for cycles, missing IDs and uncovered spec outcomes.
 
 ## Review and record

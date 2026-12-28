@@ -11,7 +11,9 @@ Read `spec.md` and any existing `plan.md` and `research.md`. Use the spec's lang
 
 Start with local code, tests, fixtures and pinned versions. Consult primary sources or run a small isolated experiment when needed. Respect project permissions and keep private inputs local. Distinguish observed results from assumptions. Stop once the evidence supports a decision or a specific blocker is clear.
 
-For findings worth retaining, update `research.md`. Use one title per file and repeat the question block as needed. Translate headings to the document language, replace placeholders and omit the open item if resolved.
+Compare viable options against the same constraints. Present a short recommendation and its main downside. For a consequential choice, ask the user before treating it as settled. During `mini-plan`, return the options to the planning conversation for that discussion. Avoid asking twice.
+
+Save `research.md` only when the evidence or comparison is worth revisiting. Keep the agreed architecture in `plan.md`. Use one title per file and repeat the question block as needed. Translate headings, replace placeholders and omit unused lines.
 
 ```markdown
 # Research — <Change>
@@ -20,9 +22,11 @@ For findings worth retaining, update `research.md`. Use one title per file and r
 
 **Evidence** — <Observation and reproducible check or source>
 
-**Conclusion** — <What follows from the evidence and how it affects the approach>
+**Trade-offs** — <How the viable options differ on the constraints that matter>
+
+**Recommendation** — <Preferred option and why, pending agreement>
 
 **Still open** — <Remaining uncertainty and what would resolve it>
 ```
 
-Replace superseded findings on the same question. Preserve unrelated decisions. Report which part of the plan should change. When invoked independently, leave the plan and code untouched.
+Once decided, replace the pending recommendation with the rationale and a reference to the decision in the plan when available. Preserve unrelated findings. Flag conflicts with the spec or plan. When invoked independently, report what needs revisiting and leave the plan and code untouched.

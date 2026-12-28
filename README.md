@@ -1,10 +1,22 @@
-# Spec Kit Mini
+# MiniSpec
 
-Five standalone [Agent Skills](https://agentskills.io/specification) for planning and delivering a change. Each skill is one Markdown file. No Spec Kit installation, scripts or branch convention required.
+MiniSpec is a lightweight way to do spec-driven development with a coding agent. You work out what to build and why, make the important design decisions together, then give the agent room to implement and verify the result.
+
+## Why I built it
+
+I really liked the way [Spec Kit](https://github.com/github/spec-kit) forced a clear cut between the spec which answers the questions "what" and "why" vs the plan ansering the quation "how" and taking me from the business need to a plan to a set of tasks. But I lacked control in the process, agent would take decisions I would strugle to review. What frustrated me most was the tasks list, each task spelled out which files to edit and how to change them, leaving the agent little room to use its capabilities and orchestration features, bust most importantly each task was almost imposible to review on its own. 
+
+The specs also felt too verbose and enterprise styled. I kept reading the same idea under different headings, the success criteria were invented and useless. For a small technical change, a few paragraphs about why it matters and what should happen are often enough.
+
+Architecture is where I want more discussion. I’d often open a finished plan and discover the agent had already chosen a library or a data model. By then, half the plan depended on that choice. I’d rather talk through the trade-offs while the decision is still open.
+
+MiniSpec takes the ideas of SpecKit and packages them in the format that works for me. Its not for everyone! I like to use AI as copilot, rather than let it make decisions and imlement things unatended. I tend to use frontier models and let the orchestrator decide when it can fall back to cheaper and faster alternatives.
 
 ## Install
 
-Install all five skills for your user account in Codex and Claude Code with [the skills CLI](https://github.com/vercel-labs/skills).
+MiniSpec consists of five standalone [Agent Skills](https://agentskills.io/specification), each in a single Markdown file. You can use them without Spec Kit, helper scripts or a particular Git branching convention.
+
+Run this command to install them for your user account in Codex and Claude Code with [the skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
 npx skills add svyatogor/minispec -g -a codex claude-code -y
@@ -14,37 +26,24 @@ For just one client, keep only its name after `-a`. To install in the current re
 
 To try a local checkout, run `npx skills add ./skills -g -a codex claude-code -y` from its root.
 
-## Example workflow
+## Workflow
 
-Use `/mini-…` in Claude Code or `$mini-…` in Codex. Both clients can resume the active feature in a fresh conversation in the same checkout.
+Prefix skill names with `/` in Claude Code or `$` in Codex. Both clients can resume the active feature in a fresh conversation in the same checkout.
 
-| Claude Code example | Output under `specs/parser/` |
+| Skill | What happens |
 | --- | --- |
-| `/mini-specify specs/parser/ Parse numbered HTML clauses into ordered JSON. Preserve nesting.` | `spec.md` with a concrete input, expected output and boundaries |
-| `/mini-plan` | `plan.md` with the approach, decisions and verification |
-| `/mini-research Can our current HTML library recover malformed lists?` | Optional `research.md` with evidence. Refresh the plan if the answer changes it. |
-| `/mini-tasks` | Review outcomes and dependencies in chat, then save one `tasks.md` on agreement |
-| `/mini-implement T001` | Implement and check one task. Omit the ID to work through all remaining tasks. |
+| `mini-specify` | Clarify what matters and capture the motivation and expected behavior in `spec.md`. |
+| `mini-plan` | The agent researches open questions, discusses major design choices with you and records the agreed design in `plan.md`. |
+| `mini-tasks` | Review outcomes and dependencies together. The agent saves the agreed tasks and their acceptance checks in `tasks.md`. |
+| `mini-implement` | The agent implements and verifies selected tasks or works through all remaining tasks. |
 
-`mini-specify` checks the project first. If a decision affects scope, behavior or acceptance, it asks one question at a time with a brief recommendation. A clear request goes straight to `spec.md`. Run it again on the same directory to clarify an existing spec. Only the resulting decisions go into the document.
+Only **Motivation** and **Expected Behavior** are required in a spec. The agent asks one question at a time if something important is unclear. It includes **Requirements** only when a constraint rules out a plausible interpretation.
 
-Research can also happen during planning. Project rules and architecture decisions stay in their existing locations. No separate constitution is required.
-
-A typical first task turns one real document into the expected JSON. A scaffold can come first if it unlocks later work and has its own observable result, such as a smoke test passing on a clean checkout.
+Research happens automatically during planning. The agent saves evidence and comparisons in `research.md` when they’re worth revisiting. You can also run `mini-research` on its own to investigate a question without changing the plan.
 
 ## Active feature
 
-After creating or selecting a spec, `mini-specify` saves its directory in `specs/feature.json`. The path is relative to the project root.
-
-```json
-{
-  "feature_directory": "specs/parser"
-}
-```
-
-- Switch the active feature with `/mini-specify Select specs/parser/`. This leaves the existing spec intact.
-- Target a different feature for one run with `/mini-plan specs/export/`. Only `mini-specify` changes the saved selection.
-- If the saved selection is missing or invalid, the other skills ask which spec to use.
+`mini-specify` sets the active feature when you create or select a spec. It saves the project-relative path in the `feature_directory` field of `specs/feature.json`. Other skills use that selection unless you pass a different path for a single run. If the selection is missing or invalid, they ask which spec to use.
 
 The selection is shared by sessions in one checkout. Pass explicit paths when working on different features concurrently. To keep your selection local, add `/specs/feature.json` to `.git/info/exclude` or the project's `.gitignore`.
 
