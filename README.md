@@ -1,47 +1,18 @@
 # Spec Kit Mini
 
-Five standalone [Agent Skills](https://agentskills.io/specification) for planning and delivering a change. Each folder in `skills/` contains one Markdown file. No runtime, Spec Kit installation, Git branch convention or hidden state is required.
+Five standalone [Agent Skills](https://agentskills.io/specification) for planning and delivering a change. Each skill is one Markdown file. No Spec Kit installation, scripts or branch convention required.
 
-Clone this repository once, then choose a project or personal installation.
+## Install
 
-```sh
-git clone https://github.com/svyatogor/minispec.git
-```
-
-## Use in a team project
-
-From the target repository, set `MINI` to this checkout and copy the skills for the client you use. Commit the copied folders to share them with your team.
+Install all five skills for your user account in Codex and Claude Code with [the skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
-MINI=/path/to/minispec
-
-# Claude Code
-mkdir -p .claude/skills
-cp -R "$MINI"/skills/mini-* .claude/skills/
-
-# Codex
-mkdir -p .agents/skills
-cp -R "$MINI"/skills/mini-* .agents/skills/
+npx skills add svyatogor/minispec -g -a codex claude-code -y
 ```
 
-For a team using both clients, keep one copy in `.claude/skills/` and link to it from Codex instead of making the second copy. Run from the repository root with no existing `mini-*` entries in `.agents/skills/`.
+For just one client, keep only its name after `-a`. To install in the current repository instead, replace `-g` with `-p`. Omit `-y` to review the selection interactively.
 
-```sh
-mkdir -p .agents/skills
-(cd .agents/skills && ln -s ../../.claude/skills/mini-* .)
-```
-
-## Use across local projects
-
-For a personal installation, run these commands once from the root of this checkout. The links track edits here. Choose either project or personal installation to avoid duplicate entries.
-
-```sh
-mkdir -p ~/.agents/skills ~/.claude/skills
-ln -s "$PWD"/skills/mini-* ~/.agents/skills/
-ln -s "$PWD"/skills/mini-* ~/.claude/skills/
-```
-
-See the [Codex](https://developers.openai.com/codex/skills/) and [Claude Code](https://code.claude.com/docs/en/skills) discovery rules.
+To try a local checkout, run `npx skills add ./skills -g -a codex claude-code -y` from its root.
 
 ## Example workflow
 
