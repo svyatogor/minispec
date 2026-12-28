@@ -1,0 +1,41 @@
+---
+name: mini-tasks
+description: Break a Spec Kit Mini spec.md and plan.md into reviewable outcome-based tasks with acceptance checks and real dependencies. Use to draft or revise tasks.md before implementation.
+---
+
+# Decompose by outcome
+
+Use the supplied spec path or name, then the directory established in conversation, then a single matching `specs/*/spec.md`. Ask if unclear. Work beside that spec. Leave Git branches to the user.
+
+Read `spec.md`, `plan.md`, relevant research and existing tasks. Check the code and project conventions behind the plan. Use the spec's language. If the spec or plan is missing, report what is needed. Expose unresolved decisions in the draft and resolve them before saving a breakdown that depends on them.
+
+## Choose boundaries
+
+- Prefer a narrow, working path through the relevant layers. Start with the simplest real case, then extend it with additional behavior. For a parser, turn one representative input into the expected output before adding nesting or recovery.
+- Allow a separate scaffold when it genuinely unlocks work and has its own check, such as a clean checkout building and running a minimal command. Fold incidental setup into the first outcome. Avoid a mandatory setup phase.
+- Separate a preparatory refactor only when it materially simplifies later work. Verify preserved behavior first. For broad incompatible changes, introduce a compatible form, migrate consumers in verifiable batches, then retire the old form.
+- Size each task for one fresh agent session including discovery, implementation and verification. Split at observable boundaries. Merge steps that only make sense together. One task is enough for a small change.
+- Specify the result and how to check it. Leave file selection and implementation steps to the implementer. Include an exact interface or example only when it is part of the agreed contract.
+- List only direct blockers. If a task could start without another task being finished, omit that dependency. Check for cycles, missing IDs and uncovered spec outcomes.
+
+## Review and record
+
+Show the proposed IDs, outcomes and blockers in one compact table. Ask whether to split, merge or change dependencies. Wait for agreement before writing unless the user already approved the breakdown or requested direct generation. Keep the draft in conversation.
+
+Write one `tasks.md` in dependency order. Use one title and repeat the task block with stable IDs (T001, T002, …). Translate labels to the document language, replace placeholders and omit the blocker line when empty. Use one checkbox per task so progress is unambiguous.
+
+```markdown
+# Tasks — <Change>
+
+- [ ] T001 <Observable outcome>
+  - <Acceptance check>
+
+- [ ] T002 <Next outcome>
+  - Blocked by T001
+  - <Acceptance check>
+  - <Relevant regression check, if needed>
+```
+
+For example, “Preserve nested clauses” can be checked by comparing the parent and sibling order in the output with a known input. Keep independent tasks free of blockers even when listed consecutively.
+
+On revision, preserve completed work and IDs. Add a new task for changed behavior instead of silently redefining a completed task. Keep the file free of phase boilerplate, duplicated plans and parallelism labels. Report what can start now. Stop before implementation unless requested.
