@@ -5,7 +5,7 @@ description: Break a Spec Kit Mini spec.md and plan.md into reviewable outcome-b
 
 # Decompose by outcome
 
-Use the supplied spec path or name, then the directory established in conversation, then a single matching `specs/*/spec.md`. Ask if unclear. Work beside that spec. Leave Git branches to the user.
+Use an explicit feature name or path for this run only. Otherwise read `feature_directory` from `specs/feature.json` at the project root. Resolve the directory relative to that root and verify it contains `spec.md` inside the project. If the selection is missing, invalid or ambiguous, ask which spec to use before writing. Keep the same directory throughout this run. Leave `feature.json` and Git branches unchanged.
 
 Read `spec.md`, `plan.md`, relevant research and existing tasks. Check the code and project conventions behind the plan. Use the spec's language. If the spec or plan is missing, report what is needed. Expose unresolved decisions in the draft and resolve them before saving a breakdown that depends on them.
 

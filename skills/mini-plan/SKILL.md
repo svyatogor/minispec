@@ -5,7 +5,7 @@ description: Turn an existing Spec Kit Mini spec.md into a short technical plan.
 
 # Plan the change
 
-Use the supplied spec path or name, then the directory established in conversation, then a single matching `specs/*/spec.md`. Ask if unclear. Work beside that spec. Leave Git branches to the user.
+Use an explicit feature name or path for this run only. Otherwise read `feature_directory` from `specs/feature.json` at the project root. Resolve the directory relative to that root and verify it contains `spec.md` inside the project. If the selection is missing, invalid or ambiguous, ask which spec to use before writing. Keep the same directory throughout this run. Leave `feature.json` and Git branches unchanged.
 
 Read `spec.md`, the existing plan and relevant research if present. Check project rules, architecture decisions, code and tests around the affected behavior. Keep the spec's language.
 

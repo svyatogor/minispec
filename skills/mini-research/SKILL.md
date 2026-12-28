@@ -5,7 +5,7 @@ description: Investigate a concrete uncertainty for a Spec Kit Mini spec or plan
 
 # Resolve a technical question
 
-Use the supplied spec path or name, then the directory established in conversation, then a single matching `specs/*/spec.md`. Ask if unclear. Work beside that spec. Leave Git branches to the user.
+Use an explicit feature name or path for this run only. Otherwise read `feature_directory` from `specs/feature.json` at the project root. Resolve the directory relative to that root and verify it contains `spec.md` inside the project. If the selection is missing, invalid or ambiguous, ask which spec to use before writing. Keep the same directory throughout this run. Leave `feature.json` and Git branches unchanged.
 
 Read `spec.md` and any existing `plan.md` and `research.md`. Use the spec's language. Identify the decision at stake and what evidence would change it. If there is no material uncertainty, report that and skip the file.
 

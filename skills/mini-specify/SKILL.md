@@ -5,7 +5,11 @@ description: Create, clarify or revise a concise spec.md for a technical change 
 
 # Specify the outcome
 
-Use the supplied directory or default to `specs/<short-kebab-case-name>/`. For revisions, reuse the existing directory. If several specs could match or a new name collides with unrelated work, ask which directory to use. Leave Git branches to the user.
+## Select the feature
+
+Use the supplied project-relative directory or resolve a feature name to `specs/<name>/`. For a new feature without a path, choose a fresh `specs/<short-kebab-case-name>/`. For a revision without a path, read `feature_directory` from `specs/feature.json` relative to the project root. Ask if the target is unclear, the selected spec is missing, or a new name collides with existing work. Stay inside the project and leave Git branches unchanged.
+
+Once `spec.md` exists, record its directory in `specs/feature.json` as a project-relative path, for example `{"feature_directory":"specs/parser"}`. Preserve unrelated keys. A request to select an existing feature only updates this pointer. Never switch on a failed or abandoned draft.
 
 ## Understand
 
@@ -23,7 +27,7 @@ For example, “If one clause is malformed, should the parser reject the documen
 
 ## Write the spec
 
-Write or revise only `spec.md`. Integrate decisions directly into the relevant sections, replacing conflicting wording. Omit the interview transcript. If a review finds no gaps and no edits are needed, leave the file unchanged.
+Write or revise `spec.md`. Integrate decisions directly into the relevant sections, replacing conflicting wording. Omit the interview transcript. If a review finds no gaps and no edits are needed, leave the spec unchanged.
 
 Keep it short enough to review in one pass. Follow the existing document language or the user's language for a new spec. Translate headings, replace placeholders and omit unused sections. Include exclusions only for likely misunderstandings.
 
