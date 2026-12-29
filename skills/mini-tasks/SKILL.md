@@ -1,6 +1,6 @@
 ---
 name: mini-tasks
-description: Break a Spec Kit Mini spec.md and plan.md into reviewable outcome-based tasks with acceptance checks and real dependencies. Use to draft or revise tasks.md before implementation.
+description: Break a MiniSpec spec.md and plan.md into reviewable outcome-based tasks with acceptance checks and real dependencies. Use to draft or revise tasks.md before implementation.
 ---
 
 # Decompose by outcome
@@ -15,7 +15,7 @@ Read `spec.md`, `plan.md`, relevant research and existing tasks. Check the code 
 - Allow a separate scaffold when it genuinely unlocks work and has its own check, such as a clean checkout building and running a minimal command. Fold incidental setup into the first outcome. Avoid a mandatory setup phase.
 - Separate a preparatory refactor only when it materially simplifies later work. Verify preserved behavior first. For broad incompatible changes, introduce a compatible form, migrate consumers in verifiable batches, then retire the old form.
 - Size each task for one fresh agent session including discovery, implementation and verification. Split at observable boundaries. Merge steps that only make sense together. One task is enough for a small change.
-- Derive outcomes from expected behavior and constraints. Use examples to make acceptance checks concrete. Keep checks with their outcome. Avoid requirement IDs and priority labels. Leave file selection and implementation steps to the implementer.
+- Derive outcomes from expected behavior. Cover each functional requirement in the relevant tasks and their acceptance checks. Use examples to make checks concrete. Avoid one task per requirement, requirement IDs and priority labels. Leave file selection and implementation steps to the implementer.
 - List only direct blockers. If a task could start without another task being finished, omit that dependency. Check for cycles, missing IDs and uncovered spec outcomes.
 
 ## Review and record

@@ -1,6 +1,6 @@
 ---
 name: mini-research
-description: Investigate a concrete uncertainty for a Spec Kit Mini spec or plan. Use when evidence could change a design, feasibility decision or verification strategy.
+description: Investigate a concrete uncertainty for a MiniSpec spec or plan. Use when evidence could change a design, feasibility decision or verification strategy.
 ---
 
 # Resolve a technical question

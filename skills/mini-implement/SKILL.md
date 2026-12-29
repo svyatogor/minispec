@@ -1,6 +1,6 @@
 ---
 name: mini-implement
-description: Implement and verify selected or remaining tasks from an existing Spec Kit Mini tasks.md. Use when the user asks to start or resume execution of the recorded breakdown.
+description: Implement and verify selected or remaining tasks from an existing MiniSpec tasks.md. Use when the user asks to start or resume execution of the recorded breakdown.
 ---
 
 # Deliver verified outcomes
