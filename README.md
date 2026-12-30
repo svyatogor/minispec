@@ -14,7 +14,7 @@ I built MiniSpec around the way I work with AI as a copilot. I want a say in the
 
 ## Install
 
-MiniSpec consists of five standalone [Agent Skills](https://agentskills.io/specification), each in a single Markdown file. You can use them with your existing tools and Git workflow.
+MiniSpec consists of six standalone [Agent Skills](https://agentskills.io/specification), each in a single Markdown file. You can use them with your existing tools and Git workflow.
 
 Run this command to install them for your user account in Codex and Claude Code with [the skills CLI](https://github.com/vercel-labs/skills).
 
@@ -39,9 +39,11 @@ Prefix skill names with `/` in Claude Code or `$` in Codex. Both clients can res
 
 The spec explains **why** the change matters and **what** should happen. **Functional Requirements** brings together the rules that are easy to miss when reading individual scenarios. The agent skips that section if it would only repeat the expected behavior.
 
-Technical details belong in the spec when they define what you asked for or a constraint the solution must meet. How to meet those requirements belongs in the plan. When the distinction is unclear, the agent asks one question at a time.
+The plan explains **how** the change fits into the existing system. It starts with the architecture and follows an operation through the components involved. It records the data model decisions those components need to agree on and leaves local details to the implementer.
 
 Research happens automatically during planning. The agent saves evidence and comparisons in `research.md` when they’re worth revisiting. You can also run `mini-research` on its own to investigate a question without changing the plan.
+
+Run `mini-sync` after planning or when a decision changes to check whether the documents still agree. It works before you have a task list and reports findings in chat. It only edits documents if you ask.
 
 ## Active feature
 
